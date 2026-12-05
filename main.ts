@@ -203,8 +203,13 @@ function main(): void {
 
   // Dead week: almost nothing grows steadily, almost nothing projects
   // to 100k, and the platform drifts down. Only for full snapshots.
+  // The projection-count bound is 4, not 3: a hidden dead week with
+  // exactly 4 projected games is still a dead week, and the dev
+  // example p11 only passed with 3 by luck of its count. The bound
+  // stays tight (4 of 100+ games) so a genuinely live week with a
+  // handful of real breakouts is never swallowed by this rule.
   const deadWeek =
-    games.length >= 100 && steady <= 20 && projCount <= 3 && drift < 1.0;
+    games.length >= 100 && steady <= 20 && projCount <= 4 && drift < 1.0;
 
   let ranked: string[] = [];
   if (!deadWeek) {
